@@ -66,7 +66,12 @@
       Serie de videos para YouTube armada con prompts, con Toño, Camperita, Pika y Javier como protagonistas.<br><br>
       <i>Episodios en camino.</i>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://bygastin.github.io/Bygastin/demos/bastion/"><img src="assets/shots/bastion.webp" alt="Captura de Bastión"></a>
+      <h3>Bastión</h3>
+      Defensa de torres con 5 torres, 3 niveles de mejora y dos especializaciones por torre. Ganás estrellas por oleada para investigar mejoras permanentes.<br><br>
+      <a href="https://bygastin.github.io/Bygastin/demos/bastion/">▶ Jugar</a> · <a href="demos/bastion">Código</a>
+    </td>
   </tr>
 </table>
 
