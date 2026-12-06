@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Tower defense con mejoras: defendé el núcleo con torres que suben de nivel y se especializan.">
+<title>Bastión Prisma</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Menú principal -->
+<section id="menu" class="screen">
+  <div class="menu-inner">
+    <div class="logo"><span class="gem">◆</span><h1>Bastión Prisma</h1></div>
+    <p class="tag">Defendé el núcleo. Mejorá tus torres. Volvé más fuerte.</p>
+    <div class="cores-pill">Núcleos: <b id="menu-cores">0</b></div>
+    <div id="maps" class="maps"></div>
+    <div class="menu-actions">
+      <button id="open-lab" class="btn big">🧪 Laboratorio</button>
+      <button id="open-help" class="btn ghost">¿Cómo se juega?</button>
+      <button id="toggle-sound" class="btn ghost">🔊 Sonido</button>
+    </div>
+    <p class="foot">Un juego de <a href="../../">Gastón</a></p>
+  </div>
+</section>
+
+<!-- Laboratorio -->
+<section id="lab" class="screen hidden">
+  <div class="menu-inner">
+    <div class="row-between"><button class="btn ghost back" data-go="menu">← Volver</button><div class="cores-pill">Núcleos: <b id="lab-cores">0</b></div></div>
+    <h2>🧪 Laboratorio</h2>
+    <p class="muted">Mejoras permanentes. Ganás núcleos por cada oleada que superás, aunque pierdas.</p>
+    <div id="lab-list" class="lab-list"></div>
+  </div>
+</section>
+
+<!-- Ayuda -->
+<section id="help" class="screen hidden">
+  <div class="menu-inner">
+    <button class="btn ghost back" data-go="menu">← Volver</button>
+    <h2>¿Cómo se juega?</h2>
+    <ol class="help">
+      <li>Los enemigos salen del portal y siguen el camino hasta el <b>núcleo</b>. Cada uno que llega te quita vidas.</li>
+      <li>Tocá una torre de abajo y después un lugar libre del mapa para construirla.</li>
+      <li>Tocá una torre construida para <b>mejorarla</b>: tiene 3 niveles y después elegís una de dos <b>especializaciones</b>.</li>
+      <li>También podés elegir a quién apunta (el primero, el más fuerte…) o venderla.</li>
+      <li>Si llamás a la próxima oleada antes de tiempo, ganás oro extra.</li>
+      <li>Al terminar, con los núcleos que juntaste comprás mejoras en el <b>laboratorio</b> y desbloqueás torres nuevas.</li>
+    </ol>
+    <div id="bestiary" class="bestiary"></div>
+  </div>
+</section>
+
+<!-- Partida -->
+<section id="play" class="screen hidden">
+  <header class="hud">
+    <button id="pause" class="hbtn" aria-label="Pausa">⏸</button>
+    <span class="stat"><span class="ic">❤</span><b id="lives">20</b></span>
+    <span class="stat gold"><span class="ic">⬢</span><b id="gold">0</b></span>
+    <span class="stat wave"><span class="wl">Oleada </span><b id="wave">0</b>/<span id="maxwave">30</span></span>
+    <button id="speed" class="hbtn" aria-label="Velocidad">×1</button>
+    <button id="next" class="hbtn primary">▶ Oleada</button>
+  </header>
+  <div id="stage"><canvas id="cv"></canvas><div id="hint" class="hint"></div></div>
+  <footer id="dock">
+    <div id="palette" class="palette"></div>
+    <div id="panel" class="panel hidden"></div>
+  </footer>
+</section>
+
+<!-- Ventanas -->
+<div id="modal" class="modal hidden"><div class="card" id="modal-card"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
