@@ -69,7 +69,7 @@
     <td width="50%" valign="top">
       <a href="https://bygastin.github.io/Bygastin/demos/bastion/"><img src="assets/shots/bastion.webp" alt="Captura de Bastión"></a>
       <h3>Bastión</h3>
-      Defensa de torres con 5 torres, 3 niveles de mejora y dos especializaciones por torre. Ganás estrellas por oleada para investigar mejoras permanentes.<br><br>
+      Defensa de torres con 6 torres, 3 niveles, dos especializaciones y Maestría por torre, veteranía, poderes (meteoro, invierno, furia) y mejoras permanentes con estrellas.<br><br>
       <a href="https://bygastin.github.io/Bygastin/demos/bastion/">▶ Jugar</a> · <a href="demos/bastion">Código</a>
     </td>
   </tr>
