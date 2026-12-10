@@ -1,0 +1,17 @@
+# Unity: carpetas generadas (no se suben)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.pidb
+*.userprefs
+.vs/
+.idea/
+# En Unity los .meta SÍ se suben (el .gitignore de la raíz los ignora)
+!*.meta
