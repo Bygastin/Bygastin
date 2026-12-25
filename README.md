@@ -62,11 +62,16 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://bygastin.github.io/Bygastin/demos/papa-noel/"><img src="assets/shots/papa-noel.webp" alt="Captura de ¿Dónde está Papá Noel?"></a>
+      <h3>¿Dónde está Papá Noel?</h3>
+      Papá Noel en su trineo, marcado en Google Maps mientras recorre el mundo en Nochebuena siguiendo la medianoche.<br><br>
+      <a href="https://bygastin.github.io/Bygastin/demos/papa-noel/">▶ Probar</a> · <a href="demos/papa-noel">Código</a>
+    </td>
+    <td width="50%" valign="top">
       <h3>🎬 La Banda del Barrio</h3>
       Serie de videos para YouTube armada con prompts, con Toño, Camperita, Pika y Javier como protagonistas.<br><br>
       <i>Episodios en camino.</i>
     </td>
-    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
