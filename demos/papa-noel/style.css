@@ -1,0 +1,58 @@
+:root{--red:#a3182a;--deep:#7d0f1f;--snow:#fff;--ink:#1d2b27;--pine:#1f5a46;--brass:#f0b93a;--fur:22px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;min-height:600px;display:grid;grid-template-columns:1fr 400px;font:400 16px/1.5 Figtree,system-ui,sans-serif;color:var(--snow);background:var(--red)}
+button,.actions a{font:600 16px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* Mapa: el iframe no recibe el puntero, así Papá Noel nunca se despega del pin */
+.map{position:relative;margin-right:calc(var(--fur) / 2);overflow:hidden;background:#aadaff;min-width:0}
+#frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s}
+#frames iframe.on{opacity:1}
+.flyer{position:absolute;left:50%;bottom:calc(50% + 44px);width:min(300px,68vw);margin-left:calc(min(300px,68vw) / -2);display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.2,.7,.3,1);pointer-events:none}
+.flyer.away{transform:translate(-120vw,-30vh) rotate(8deg);transition:transform .8s cubic-bezier(.6,0,.9,.5)}
+.flyer.enter{transform:translate(120vw,-30vh) rotate(-6deg);transition:none}
+.bubble{position:relative;margin:0 0 10px;padding:12px 16px;max-width:280px;background:var(--snow);color:var(--ink);font-weight:600;line-height:1.35;border-radius:18px;text-wrap:balance;text-align:center;filter:drop-shadow(0 3px 6px #1d2b2740)}
+.bubble::after{content:"";position:absolute;left:62%;bottom:-9px;border:10px solid transparent;border-top-color:var(--snow);border-bottom:0}
+.santa{width:100%;padding:0;border:0;background:none;pointer-events:auto;border-radius:20px}
+.santa svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 6px 6px #1d2b2755)}
+.arm{transform-origin:250px 118px}
+.wave .arm{animation:wave .45s ease-in-out 4 alternate}
+@keyframes wave{to{transform:rotate(24deg)}}
+/* El − tapa el control de cámara de Google, que con el mapa fijo no haría nada */
+.zoom{position:absolute;right:8px;bottom:22px;display:grid;gap:8px}
+.zoom button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--snow);font-size:24px}
+.zoom button:disabled{opacity:.45;cursor:default}
+
+/* Panel: el abrigo, con borde de piel contra el mapa */
+.coat{position:relative;display:flex;flex-direction:column;min-height:0;padding:28px 28px 20px 40px;background:var(--red)}
+.coat::before{content:"";position:absolute;z-index:1;left:calc(var(--fur) * -.5);top:0;bottom:0;width:var(--fur);background:radial-gradient(circle,var(--snow) 68%,transparent 71%) center/var(--fur) 18px repeat-y,linear-gradient(var(--snow),var(--snow)) center/12px 100% no-repeat}
+h1{margin:0 0 20px;font-size:18px;font-weight:600}
+.place{margin:0;font:400 clamp(38px,4vw,50px)/1 "Bagel Fat One",Figtree,sans-serif;text-wrap:balance}
+.country{margin:6px 0 0;font-size:20px}
+.status{margin:14px 0 20px}
+.actions{display:grid;gap:10px}
+.actions button,.actions a{min-height:48px;display:grid;place-items:center;padding:0 18px;border-radius:12px;border:2px solid #ffffff80;background:transparent;color:var(--snow);text-decoration:none}
+.actions .primary{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.actions :is(button,a):hover{border-color:var(--snow)}
+h2{margin:24px 0 8px;font-size:16px;font-weight:700}
+#stops{flex:1;min-height:120px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--deep);border-radius:12px;scrollbar-color:#ffffff80 transparent}
+#stops button{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;border:0;border-radius:8px;background:none;color:var(--snow);text-align:left;font-weight:400}
+#stops button:hover{background:#ffffff1f}
+#stops button[aria-current]{background:var(--snow);color:var(--ink);font-weight:700}
+#stops time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin:12px 0 0;font-size:14px}
+
+@media (max-width:820px){
+  body{height:auto;grid-template-columns:1fr;grid-template-rows:max(62svh,500px) auto}
+  .map{margin:0 0 calc(var(--fur) / 2)}
+  .coat{padding:32px 20px 24px}
+  .coat::before{left:0;right:0;top:calc(var(--fur) * -.5);bottom:auto;width:auto;height:var(--fur);background:radial-gradient(circle,var(--snow) 68%,transparent 71%) center/18px var(--fur) repeat-x,linear-gradient(var(--snow),var(--snow)) center/100% 12px no-repeat}
+  .flyer{width:180px;margin-left:-90px}
+  .bubble{width:max-content;max-width:290px;font-size:15px}
+  #stops{max-height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flyer,.flyer.away,.flyer.enter{transition:none;transform:none}
+  .wave .arm{animation:none}
+}

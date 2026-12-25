@@ -83,7 +83,11 @@
       desc:'App para Android de gastos compartidos sin cuentas: anotás quién pagó qué en el viaje o la casa y te dice quién le paga a quién, con la menor cantidad de transferencias.',
       feats:['Sin registrarse: el grupo se comparte con un link o un QR','Si dos celus anotan gastos, se combinan sin pisarse','Funciona sin internet y se instala como app','Resumen para mandar por WhatsApp'],
       tags:['Android','PWA','JavaScript'], img:'assets/shots/cuentas-claras.webp', demo:'demos/cuentas-claras/', code:REPO+'cuentas-claras' },
-    { num:'07', title:'La Banda del Barrio', bg:'#1F4E5C', status:'Serie en curso', cats:['video'],
+    { num:'07', title:'¿Dónde está Papá Noel?', bg:'#7D0F1F', status:'Demo jugable', cats:['web'],
+      desc:'Papá Noel en su trineo, marcado en Google Maps. En Nochebuena llega a cada lugar cuando ahí empieza el 25 de diciembre; el resto del año descansa en su casa de Rovaniemi.',
+      feats:['38 paradas, de Kiritimati a Honolulu','Horarios de llegada en tu hora','Viaje completo en unos cinco minutos','Papá Noel dice algo distinto en cada parada'],
+      tags:['Google Maps','JavaScript','Navidad'], img:'assets/shots/papa-noel.webp', demo:'demos/papa-noel/', code:REPO+'papa-noel' },
+    { num:'08', title:'La Banda del Barrio', bg:'#1F4E5C', status:'Serie en curso', cats:['video'],
       desc:'Serie de videos para YouTube creada con prompts, con Toño, Camperita, Pika y Javier como protagonistas.',
       feats:['Personajes: Toño, Camperita, Pika y Javier','Historias armadas con prompts'],
       tags:['YouTube','Prompts','Historias'], demo:'', code:'' }

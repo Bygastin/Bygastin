@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a3182a">
+<meta name="description" content="Seguí a Papá Noel en Google Maps mientras recorre el mundo en Nochebuena.">
+<title>¿Dónde está Papá Noel?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎅%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="map" aria-label="Mapa con la ubicación de Papá Noel">
+  <div id="frames"></div>
+  <div id="flyer" class="flyer">
+    <p id="line" class="bubble"></p>
+    <button id="santa" class="santa" aria-label="Saludar a Papá Noel">
+      <svg viewBox="0 0 360 230" aria-hidden="true">
+        <!-- bolsa -->
+        <path d="M262 150C250 96 268 66 296 62c36-4 52 40 40 90z" fill="#2f6b4f"/>
+        <path d="M280 64c4-14 28-16 34 0l-6 8h-22z" fill="#25573f"/>
+        <path d="M282 70h30" stroke="#f0b93a" stroke-width="6" stroke-linecap="round"/>
+        <!-- reno -->
+        <g class="deer">
+          <g stroke="#6d4226" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M54 162l-22 14 6 20M68 168l-10 22 12 16M106 166l12 20-6 20M116 158l20 14 2 20"/>
+          </g>
+          <ellipse cx="86" cy="150" rx="42" ry="23" fill="#96603a"/>
+          <path d="M126 138c10-6 14 2 8 10z" fill="#fff"/>
+          <path d="M50 152C40 130 38 116 44 100l24 4c0 14 6 24 14 30z" fill="#96603a"/>
+          <g stroke="#5a3a22" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M54 88C50 70 40 66 38 50M47 70l-14-4M62 88c4-18 14-22 18-38M67 72l16-2"/>
+          </g>
+          <path d="M66 92l18-6-10 16z" fill="#7d4e2d"/>
+          <path d="M68 92C62 80 46 82 40 92L22 104c-8 6-4 18 8 18h18c14 0 24-14 20-30z" fill="#a56c43"/>
+          <circle cx="46" cy="98" r="4" fill="#2a1a12"/>
+          <circle cx="20" cy="108" r="9" fill="#e3242f"/><circle cx="17" cy="105" r="2.5" fill="#fff"/>
+          <path d="M46 126c8 8 18 6 28 0" stroke="#a3182a" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <circle cx="56" cy="134" r="5" fill="#f0b93a"/>
+        </g>
+        <path d="M74 128Q130 150 178 132" stroke="#5a3a22" stroke-width="3" fill="none"/>
+        <!-- Papá Noel -->
+        <path d="M182 170c-6-44 8-68 40-68s50 26 46 68z" fill="#d42a38"/>
+        <path d="M204 116c-10 4-18 10-28 14" stroke="#d42a38" stroke-width="19" stroke-linecap="round"/>
+        <circle cx="173" cy="132" r="10" fill="#23302b"/>
+        <g class="arm">
+          <path d="M250 118L276 84" stroke="#b91f2e" stroke-width="20" stroke-linecap="round"/>
+          <path d="M271 76l14 11" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="286" cy="70" r="11" fill="#23302b"/><path d="M277 70l-7-7" stroke="#23302b" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <circle cx="220" cy="72" r="28" fill="#f3bf9f"/>
+        <path d="M190 74c-4 40 12 58 30 58s36-18 30-60c-6 12-14 14-30 14s-26-2-30-12z" fill="#fff"/>
+        <path d="M197 88c8-9 17-7 21-1 5-6 15-8 23 1-8 7-18 7-23 2-4 5-13 5-21-2z" fill="#e4edf0"/>
+        <path d="M211 97q7 7 14 0" stroke="#a3182a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="216" cy="79" r="6" fill="#e58d74"/>
+        <circle cx="204" cy="80" r="5" fill="#eda58b"/><circle cx="236" cy="80" r="5" fill="#eda58b"/>
+        <g class="eyes" fill="#2a1a12"><circle cx="208" cy="70" r="3.4"/><circle cx="228" cy="70" r="3.4"/></g>
+        <path d="M192 54C196 24 222 12 244 24c16 8 24 22 26 38l-14 2c-2-8-6-12-10-14l2 6z" fill="#d42a38"/>
+        <circle cx="264" cy="66" r="9" fill="#fff"/>
+        <path d="M194 56q26-10 52 0" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- trineo -->
+        <g stroke="#d99a1c" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M194 190v24M290 190v24M144 194c-14 6-8 22 8 22h162c20 0 30-10 30-26"/>
+        </g>
+        <path d="M150 134c-2 40 18 62 54 62h92c36 0 50-34 54-82-12-8-22-2-26 12-6 20-20 26-40 26h-78c-20 0-26-10-32-22-6-10-22-8-24 4z" fill="#1f5a46"/>
+        <path d="M150 134c2-12 18-14 24-4 6 12 12 22 32 22h78c20 0 34-6 40-26 4-14 14-20 26-12" stroke="#f0b93a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="zoom">
+    <button id="in" aria-label="Acercar el mapa">+</button>
+    <button id="out" aria-label="Alejar el mapa">−</button>
+  </div>
+</section>
+
+<main class="coat">
+  <h1>¿Dónde está Papá Noel?</h1>
+  <div aria-live="polite">
+    <p id="place" class="place"></p>
+    <p id="country" class="country"></p>
+  </div>
+  <p id="status" class="status"></p>
+  <div class="actions">
+    <button id="play" class="primary"></button>
+    <button id="live">Volver a la ubicación actual</button>
+    <a id="open" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+  </div>
+  <h2>Su recorrido, en tu hora</h2>
+  <ol id="stops"></ol>
+  <p class="note">El recorrido es un juego: sigue la medianoche del 25 por el mundo. No usa tu ubicación.</p>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
